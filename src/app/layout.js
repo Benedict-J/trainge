@@ -1,7 +1,15 @@
-import { Inter } from "next/font/google";
+import { Noto_Sans_TC, Roboto } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const noto_sans_tc = Noto_Sans_TC({
+  subsets: ["latin"],
+  variable: "--font-noto",
+});
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+});
 
 export const metadata = {
   title: "Create Next App",
@@ -11,7 +19,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={`${noto_sans_tc.className} ${roboto.className}`}>
+        {children}
+      </body>
     </html>
   );
 }
