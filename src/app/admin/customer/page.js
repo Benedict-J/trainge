@@ -20,6 +20,7 @@ export default function CustomerPage() {
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
   const [view, setView] = useState("月"); // 日, 週, 月, 時間表
+  const [userName, setUserName] = useState("");
 
   const handlePrev = () => {
     if (view === "月") {
@@ -114,7 +115,31 @@ export default function CustomerPage() {
       </Container>
 
       <Container className="flex gap-6">
-        <DatePicker />
+        <div>
+          <DatePicker />
+          <Select
+            value={userName}
+            // renderValue={(selected) => {
+            //   if (selected.length === 0) {
+            //     return <span>User Name</span>;
+            //   }
+
+            //   return selected;
+            // }}
+            sx={{
+              background: "white",
+              border: "1px solid rgba(219, 219, 219, 1)",
+              borderRadius: "16px",
+              width: "100%",
+            }}
+          >
+            <MenuItem disabled value="">
+              User Name
+            </MenuItem>
+            <MenuItem>場館名稱Ａ</MenuItem>
+            <MenuItem>場館名稱Ｂ</MenuItem>
+          </Select>
+        </div>
 
         <Schedule view={view} year={year} month={month} />
       </Container>
